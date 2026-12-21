@@ -6,6 +6,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        width: 100%;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        font-size: 1.5em;
+        background-color: white;
+        gap:20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        
+    }
+    .s1{
+        padding: 20px;
+        margin: 10px;
+        background-color: blue;
+        border-radius: 8px;
+        color: white;
+    }
+    .s1:focus{
+        outline: none;
+        border-color: white;
+    }
+    option[value="Maintenance"]{
+        color: orange;
+    }
+    option[value="Event"]{
+        color: green;
+    }
+    option[value="Security"]{
+        color: red;
+    }
+</style>
 
 <body>
 
@@ -19,7 +60,19 @@
 
     <ul id="noticeList"></ul>
 
-    <script src="board.js"></script>
+    <select class="s1" id="category">
+        <option class="m1" value="Maintenance" id="Maintenance">Maintenance</option>
+        <option class="m2" value="Event" id="Event">Event</option>
+        <option class="m3" value="Security" id="Security">Security</option>
+    </select>
+
+    <!-- <p>Add a `<select id="category">` with Maintenance, Event and Security options, and use its
+`onchange` property in `board.js` to colour the left border (`style.borderLeft`) of every notice
+added afterwards: orange for Maintenance,green for Event and red for Security. Test by adding one
+notice per category.</p>/-->
+
+
+    <script src="board.js"> </script>
 
 
 </html>
