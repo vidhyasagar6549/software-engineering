@@ -19,31 +19,36 @@
         font-family: Arial, sans-serif;
         font-size: 1.5em;
         background-color: white;
-        gap:20px;
+        gap: 20px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        
+
     }
-    .s1{
+
+    .s1 {
         padding: 20px;
         margin: 10px;
         background-color: blue;
         border-radius: 8px;
         color: white;
     }
-    .s1:focus{
+
+    .s1:focus {
         outline: none;
         border-color: white;
     }
-    option[value="Maintenance"]{
+
+    option[value="Maintenance"] {
         color: orange;
     }
-    option[value="Event"]{
+
+    option[value="Event"] {
         color: green;
     }
-    option[value="Security"]{
+
+    option[value="Security"] {
         color: red;
     }
 </style>
@@ -53,10 +58,12 @@
     <h2>Society Notice Board</h2>
 
     <input type="text" id="newNotice" placeholder="Enter notice">
+    <p>length: <span id="charCount">0</span></p>
 
     <button id="addBtn">Add Notice</button>
 
     <p>Total Notice: <span id="noticeCount">0</span></p>
+
 
     <ul id="noticeList"></ul>
 
@@ -66,18 +73,14 @@
         <option class="m3" value="Security" id="Security">Security</option>
     </select>
 
-    <!-- <p>Add a `<select id="category">` with Maintenance, Event and Security options, and use its
-`onchange` property in `board.js` to colour the left border (`style.borderLeft`) of every notice
-added afterwards: orange for Maintenance,green for Event and red for Security. Test by adding one
-notice per category.</p>/-->
+    <!-- <p>Finish by adding a "Clear All" button that uses `onclick` to empty `noticeList` 
+        and reset the count to 0, and make Add Notice show `alert("Write a notice first")` for 
+        empty or space-only text. Test with an empty box, 3 notices, the Enter key and Clear All,
+         then submit the `society_notice_board` folder. Hint: `value.trim()` removes spaces from both
+          ends.</p>-->
 
 
     <script src="board.js"> </script>
 
 
 </html>
-<!-- 
-<p>Finish `board.js` with a `let count = 3` variable that goes up by 1 when the new notice is added, 
-and show 'Total notices: 4' inside `<span id="noticeCount">`. Turn the heading red through 
-`style.color` when `count` is above 3. Test the page in Live Server and submit the 
-`society_notice_board` folder.</p>-->
