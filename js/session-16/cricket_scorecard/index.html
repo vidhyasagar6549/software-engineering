@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Scorecard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #166534;
+        }
+
+        input {
+            padding: 10px;
+            width: 60%;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #166534;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #166534;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f0fdf4;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #dcfce7;
+            border-radius: 20px;
+            margin: 5px;
+        }
+
+        #summary {
+            font-weight: bold;
+            color: #166534;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Cricket Scorecard</h1>
+
+        <h3>Search Batter</h3>
+
+        <input type="text" id="searchName" placeholder="Enter batter name">
+        <button id="searchBtn">Search</button>
+
+        <p id="searchResult" class="badge"></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Runs</th>
+                    <th>Balls</th>
+                    <th>Strike Rate</th>
+                </tr>
+            </thead>
+
+            <tbody id="scoreTable"></tbody>
+        </table>
+
+        <p id="summary"></p>
+
+        <div>
+            <span id="centuryStatus" class="badge"></span>
+            <span id="ballsStatus" class="badge"></span>
+        </div>
+
+    </div>
+
+    <script src="scorecard.js" defer></script>
+
+</body>
+
+</html>

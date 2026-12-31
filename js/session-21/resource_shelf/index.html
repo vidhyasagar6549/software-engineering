@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Shelf</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <button type="button" id="themeBtn">Dark Mode</button>
+
+        <h1>Resource Shelf</h1>
+
+        <form id="resourceForm" novalidate>
+
+            <label for="title">Resource Title</label>
+            <input type="text" id="title" placeholder="Enter title">
+
+            <label for="url">Resource URL</label>
+            <input type="text" id="url" placeholder="https://example.com">
+
+            <label for="subject">Subject</label>
+
+            <select id="subject">
+                <option value="">Select Subject</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="PHP">PHP</option>
+                <option value="Java">Java</option>
+                <option value="Maths">Maths</option>
+                <option value="Science">Science</option>
+            </select>
+
+            <p id="formError"></p>
+
+            <button type="submit" id="submitBtn">Add</button>
+
+            <button type="button" id="cancelBtn" hidden>Cancel</button>
+
+        </form>
+
+        <h2>Saved Resources</h2>
+
+        <div id="shelf"></div>
+
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+
+</html>

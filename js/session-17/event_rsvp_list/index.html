@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Fest RSVP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4e54c8;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #4e54c8;
+            color: white;
+        }
+
+        ul {
+            padding: 0;
+        }
+
+        li {
+            list-style: none;
+            background-color: #f1f5f9;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guest-info {
+            flex: 1;
+        }
+
+        .remove-btn {
+            background-color: #dc2626;
+        }
+
+        .status-btn {
+            background-color: #d97706;
+        }
+
+        .status-btn[data-status="Going"] {
+            background-color: #16a34a;
+        }
+
+        #counts {
+            font-weight: bold;
+            color: #4e54c8;
+        }
+
+        #eventLog {
+            background-color: #e2e8f0;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>College Fest RSVP</h1>
+
+        <form id="rsvpForm">
+
+            <input type="text" id="guestName"
+                placeholder="Enter guest name" required>
+
+            <select id="seats">
+                <option value="1">1 Seat</option>
+                <option value="2">2 Seats</option>
+                <option value="3">3 Seats</option>
+                <option value="4">4 Seats</option>
+            </select>
+
+            <button type="submit">Add Guest</button>
+
+        </form>
+
+        <h2>Guest List</h2>
+
+        <ul id="guestList"></ul>
+
+        <p id="counts">Going: 0 | Maybe: 0</p>
+
+        <h2>Event Log</h2>
+
+        <div id="eventLog"></div>
+
+        <button id="clearLog">Clear Log</button>
+
+    </div>
+
+    <script src="rsvp.js" defer></script>
+
+</body>
+
+</html>

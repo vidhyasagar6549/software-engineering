@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Shelf</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Resource Shelf</h1>
+
+        <form id="resourceForm">
+
+            <label for="title">Resource Title</label>
+            <input type="text" id="title" placeholder="Enter title">
+
+            <label for="url">Resource URL</label>
+            <input type="url" id="url" placeholder="https://example.com" required>
+
+            <label for="subject">Subject</label>
+
+            <select id="subject">
+                <option value="">Select Subject</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="PHP">PHP</option>
+                <option value="Java">Java</option>
+                <option value="Maths">Maths</option>
+                <option value="Science">Science</option>
+            </select>
+
+            <p id="formError"></p>
+
+            <button type="submit">Add</button>
+
+        </form>
+
+        <h2>Saved Resources</h2>
+
+        <div id="shelf"></div>
+
+    </div>
+
+    <script src="validate.js" defer></script>
+    <script src="app.js" defer></script>
+
+</body>
+
+</html>

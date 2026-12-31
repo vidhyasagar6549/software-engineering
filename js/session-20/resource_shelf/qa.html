@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Resource Shelf QA</title>
+</head>
+
+<body>
+
+    <h1>Resource Shelf Validation Testing</h1>
+
+    <p>Press F12 and open the Console to see the test results.</p>
+
+    <script src="validate.js"></script>
+
+    <script>
+
+        let existingResources = [
+            {
+                id: 1,
+                title: "Algebra Notes",
+                url: "https://example.com",
+                subject: "Maths"
+            }
+        ];
+
+        let tests = [
+
+            {
+                input: {
+                    title: "",
+                    subject: "Maths"
+                },
+                expected: "Title is required"
+            },
+
+            {
+                input: {
+                    title: "AB",
+                    subject: "Maths"
+                },
+                expected: "Title must be between 3 and 60 characters"
+            },
+
+            {
+                input: {
+                    title: "A".repeat(61),
+                    subject: "Maths"
+                },
+                expected: "Title must be between 3 and 60 characters"
+            },
+
+            {
+                input: {
+                    title: "JavaScript Notes",
+                    subject: ""
+                },
+                expected: "Please select a subject"
+            },
+
+            {
+                input: {
+                    title: "algebra notes",
+                    subject: "Maths"
+                },
+                expected: "Already on your shelf"
+            },
+
+            {
+                input: {
+                    title: "Algebra Notes",
+                    subject: "Science"
+                },
+                expected: ""
+            }
+
+        ];
+
+        let results = tests.map(test => {
+
+            let actual = validateForm({
+                ...test.input,
+                resources: existingResources
+            });
+
+            return {
+                input: JSON.stringify(test.input),
+                expected: test.expected,
+                actual: actual,
+                result: actual === test.expected ? "PASS" : "FAIL"
+            };
+
+        });
+
+        console.table(results);
+
+    </script>
+
+</body>
+
+</html>
